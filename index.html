@@ -31,9 +31,10 @@
     <!-- 1. 소개 -->
     <section id="about" class="about">
       <div class="radar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="radar-zulu" aria-hidden="true"></div>
       <div class="radar-sig" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
       <div class="about__inner">
-        <p class="about__label"><span class="dot"></span>Backend Developer</p>
+        <p class="about__label"><span class="dot"></span><span class="vh">Backend Developer</span><span class="decode" aria-hidden="true">Backend Developer</span></p>
         <p class="about__name">이종현</p>
         <h1>
           안녕하세요.<br>
@@ -449,7 +450,7 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
       const end = Number(e.target.dataset.count);
       const t0 = performance.now();
       const step = (now) => {
-        const p = Math.min((now - t0) / 1200, 1);
+        const p = Math.min((now - t0) / 1800, 1);
         node.nodeValue = Math.round(end * (1 - Math.pow(1 - p, 3)));
         if (p < 1) requestAnimationFrame(step);
       };
@@ -572,6 +573,74 @@ updateAlt();
   };
   document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
   if (!document.hidden) start();
+})();
+
+// 카드 표적 고정: 처음 보일 때 한 번만
+(() => {
+  const cards = document.querySelectorAll('.card');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    cards.forEach((c) => c.classList.add('is-locked'));
+    return;
+  }
+  const lo = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-locked');
+      lo.unobserve(e.target);
+    });
+  }, { threshold: 0.35 });
+  cards.forEach((c) => lo.observe(c));
+})();
+
+// 소개 라벨 해독: 왼쪽부터 한 글자씩 제자리 찾기 (최초 1회)
+(() => {
+  const el = document.querySelector('.about__label .decode');
+  if (!el || reduceMotion) return;
+  const text = el.textContent;
+  const pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const rnd = () => pool[Math.floor(Math.random() * pool.length)];
+  const DUR = 1300;
+  let t0 = null, last = 0;
+  const frame = (now) => {
+    if (t0 === null) t0 = now;
+    const t = now - t0;
+    if (t >= DUR) { el.textContent = text; return; }
+    if (now - last >= 70) {
+      last = now;
+      const done = Math.floor((t / DUR) * text.length);
+      let out = '';
+      for (let i = 0; i < text.length; i++) {
+        out += (i < done || text[i] === ' ') ? text[i] : rnd();
+      }
+      el.textContent = out;
+    }
+    requestAnimationFrame(frame);
+  };
+  el.textContent = text.replace(/[^ ]/g, rnd);
+  requestAnimationFrame(frame);
+})();
+
+// 줄루(UTC) 시계
+(() => {
+  const el = document.querySelector('.radar-zulu');
+  if (!el) return;
+  const p2 = (n) => String(n).padStart(2, '0');
+  let timer = null;
+  const render = () => {
+    const d = new Date();
+    el.textContent = p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) +
+      (reduceMotion ? '' : ':' + p2(d.getUTCSeconds())) + 'Z';
+  };
+  const tick = () => {
+    render();
+    const step = reduceMotion ? 60000 : 1000;
+    timer = setTimeout(tick, step - (Date.now() % step));
+  };
+  const start = () => { clearTimeout(timer); tick(); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(timer); else start();
+  });
+  if (!document.hidden) start(); else render();
 })();
   </script>
 </body>

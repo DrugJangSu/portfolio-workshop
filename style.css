@@ -750,3 +750,31 @@ main {
   --accent-soft: rgb(var(--mint) / 0.12);
   color: var(--body);
 }
+
+/* ---------- 밀리터리 효과: 표적 고정 / 해독 라벨 / 줄루 시계 ---------- */
+.vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .card:not(.is-locked)::before { opacity: 0; }
+  .js .card.is-locked::before { animation: lock-on .6s ease-out .2s 1 backwards; }
+}
+@keyframes lock-on {
+  0% { inset: -8px; opacity: 0; }
+  70% { inset: 10px; opacity: 0.7; }
+  85% { inset: 10px; opacity: 1; }
+  100% { inset: 10px; opacity: var(--corner-op); }
+}
+
+.about__label .decode { font-variant-numeric: tabular-nums; }
+
+.radar-zulu {
+  display: none; position: absolute; z-index: 0; pointer-events: none;
+  right: calc(clamp(20px, 4vw, 48px) + 24px + 10px); bottom: calc(var(--about-fade) + 36px);
+  height: 14px; line-height: 14px; font-family: var(--mono); font-size: 0.68rem;
+  letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--muted); opacity: 0.7;
+}
+.js .radar-zulu { display: block; }
+@media (max-width: 720px) { .js .radar-zulu { display: none; } }
