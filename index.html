@@ -19,6 +19,7 @@
       <a href="#about">소개</a>
       <a href="#skills">기술 스택</a>
       <a href="#projects">프로젝트</a>
+      <a href="#history">연혁</a>
       <a href="#contact">연락처</a>
     </nav>
   </header>
@@ -133,6 +134,23 @@
             </ul>
           </div>
 
+          <div class="card__block">
+            <h4>기술 선택 이유</h4>
+            <div class="table-wrap">
+              <table class="choice">
+                <thead>
+                  <tr><th>항목</th><th>선택</th><th>대안</th><th>고른 이유</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>인증 방식</td><td>JWT (Access 30분 + Refresh 14일)</td><td>서버 세션</td><td>서버에 로그인 상태를 두지 않아 서버를 늘려도 상태를 공유할 필요가 없음. Access는 30분으로 짧게 둬 탈취 피해 시간을 줄임</td></tr>
+                  <tr><td>Refresh Token 저장</td><td>MySQL 테이블, 회원당 1행</td><td>Redis (TTL)</td><td>별도 서버 없이 기존 DB로 운영. 회원당 1행을 덮어써서 만료 토큰이 쌓이지 않아 TTL 없이도 관리됨</td></tr>
+                  <tr><td>회원 탈퇴</td><td>상태만 변경 (soft delete)</td><td>회원 행 삭제</td><td>글·댓글·고양이·입양 신청이 회원을 참조함. 지우면 기록이 깨지므로 남기고 "탈퇴한 회원"으로 표시</td></tr>
+                  <tr><td>탈퇴 후 토큰 정리</td><td>탈퇴 이벤트 + @EventListener (같은 트랜잭션)</td><td>member가 auth 직접 호출</td><td>팀 참조 규칙상 member는 auth를 부를 수 없음. 같은 트랜잭션이라 토큰 삭제가 실패하면 탈퇴도 함께 롤백됨</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <details class="more">
             <summary>트러블 슈팅 · 정렬 값 오류가 500으로 나가던 문제</summary>
             <dl class="trouble">
@@ -146,6 +164,28 @@
               <dd>재요청으로 400 응답 확인 후 PR #29에 반영</dd>
             </dl>
           </details>
+
+          <details class="more">
+            <summary>트러블 슈팅 · 토큰 오류도 다른 API와 같은 에러 형식으로</summary>
+            <dl class="trouble">
+              <dt>문제</dt>
+              <dd>토큰 오류(401·403)만 다른 API와 다른 형식으로 나갈 수 있는 구조</dd>
+              <dt>원인</dt>
+              <dd>JWT 필터는 컨트롤러보다 앞에서 돌아 @RestControllerAdvice가 잡지 못함</dd>
+              <dt>해결</dt>
+              <dd>필터는 실패 이유만 요청에 남기고 통과시키고, 401·403은 EntryPoint·AccessDeniedHandler에서 HandlerExceptionResolver로 GlobalExceptionHandler에 위임해 형식을 한 곳에서 관리</dd>
+              <dt>결과</dt>
+              <dd>모든 API가 같은 에러 형식으로 응답. 공개 조회 API는 만료된 토큰을 들고 와도 비로그인으로 볼 수 있음</dd>
+            </dl>
+          </details>
+
+          <div class="card__block">
+            <h4>팀장으로 일한 방식</h4>
+            <ul class="plain">
+              <li><b>브랜치·PR 규칙</b>: feature 브랜치 → dev PR → 리뷰 후 머지, main·dev에 브랜치 보호 규칙 적용</li>
+              <li><b>기능 동결 일정 운영</b>: 12/2에 공지(12/4 15시 PR 마감·18시 머지), 동결 뒤 PR은 문서 정리·main 반영 2건만</li>
+            </ul>
+          </div>
 
           <details class="more">
             <summary>회고</summary>
@@ -293,9 +333,37 @@
       </article>
     </section>
 
+    <!-- 연혁 -->
+    <section id="history" class="section reveal">
+      <h2 class="section-title"><span>03</span>History</h2>
+      <ol class="timeline">
+        <li>
+          <p class="timeline__date">2026.09 ~ 2027.02 (수료 예정)</p>
+          <h3>프로그래머스 데브코스 백엔드 15회차</h3>
+          <p>Java·Spring, DB, Spring Security, 팀 프로젝트 4회(848시간) · 2차 프로젝트 우수팀(공동)</p>
+        </li>
+        <li>
+          <p class="timeline__date">2026.03 ~ 2026.08</p>
+          <h3>영국 체류</h3>
+          <p>6개월간 현지에서 생활하며 영어로 소통</p>
+        </li>
+        <li>
+          <p class="timeline__date">2020.03 ~ 2026.02</p>
+          <h3>대한민국 공군 재정장교 (대위 전역)</h3>
+          <p>예산 편성·집행, 물품·용역 계약, 재무회계·출납·지출, 재무관 직무대행</p>
+          <p>ADEX 2023 해외 방문단 리에종 장교: 입국부터 출국까지 1:1 수행하며 돌발 일정을 관계자들과 조율</p>
+        </li>
+        <li>
+          <p class="timeline__date">2016.03 ~ 2020.02</p>
+          <h3>한국항공대학교 경영학부 졸업</h3>
+        </li>
+      </ol>
+      <p class="timeline__lang">어학 TOEIC 950 (2025.10) · OPIc AL (2026.10, 2회 연속)</p>
+    </section>
+
     <!-- 4. 연락처 -->
     <section id="contact" class="section reveal">
-      <h2 class="section-title"><span>03</span>Contact</h2>
+      <h2 class="section-title"><span>04</span>Contact</h2>
       <ul class="contact__list">
         <li>
           <span>GitHub</span>
