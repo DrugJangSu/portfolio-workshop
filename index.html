@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이종현 | 백엔드 개발자 포트폴리오</title>
+  <meta name="description" content="규칙을 코드로 정확히 옮기는 백엔드 개발자 이종현의 포트폴리오">
+  <meta property="og:title" content="이종현 | 백엔드 개발자 포트폴리오">
+  <meta property="og:description" content="규칙을 코드로 정확히 옮기는 백엔드 개발자 이종현의 포트폴리오">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#about" class="nav__logo">이종현<span>.dev</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#skills">기술 스택</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. 소개 -->
+    <section id="about" class="about">
+      <div class="about__inner">
+        <p class="about__label"><span class="dot"></span>Backend Developer</p>
+        <p class="about__name">이종현</p>
+        <h1>
+          안녕하세요.<br>
+          저는 <em>규칙을 코드로 정확히 옮기는</em><br>
+          백엔드 개발자입니다.
+        </h1>
+
+        <ul class="stats" aria-label="핵심 성과">
+          <li><strong>8<small>개</small></strong><span>인증·회원 API</span></li>
+          <li><strong>52<small>건</small></strong><span>팀 PR 54건 중 머지<br>(팀원 PR 38건 리뷰)</span></li>
+          <li><strong>30<small>개</small></strong><span>인증·회원<br>단위 테스트</span></li>
+          <li><strong>우수팀(공동)</strong><span>데브코스 2차 프로젝트</span></li>
+        </ul>
+
+        <div class="about__actions">
+          <a href="#projects" class="btn">프로젝트 보러가기 <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/DrugJangSu" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 기술 스택 -->
+    <section id="skills" class="section reveal">
+      <h2 class="section-title"><span>01</span>Tech Stack</h2>
+      <div class="skills">
+        <div class="skill">
+          <h3>Language</h3>
+          <ul class="tags"><li>Java 21</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Framework</h3>
+          <ul class="tags"><li>Spring Boot</li><li>Spring Security</li><li>Spring Data JPA</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Auth</h3>
+          <ul class="tags"><li>JWT</li><li>카카오 OAuth</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Database</h3>
+          <ul class="tags"><li>MySQL</li><li>JdbcTemplate</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Test · Docs</h3>
+          <ul class="tags"><li>JUnit 5</li><li>Swagger</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Tools</h3>
+          <ul class="tags"><li>Git · GitHub</li><li>Gradle</li><li>Docker Compose</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 프로젝트 -->
+    <section id="projects" class="section">
+      <h2 class="section-title reveal"><span>02</span>Projects</h2>
+
+      <!-- 네코리 -->
+      <article class="card reveal">
+        <header class="card__head">
+          <div class="badges">
+            <span class="badge badge--accent">팀 프로젝트 · 4인</span>
+            <span class="badge">팀장</span>
+            <span class="badge">우수팀(공동)</span>
+          </div>
+          <h3>네코리 <span>| 고양이 커뮤니티·입양 서비스</span></h3>
+          <p class="card__meta">2차 팀 프로젝트 · 2026.11.23 ~ 12.08</p>
+        </header>
+        <p class="card__desc">고양이 정보와 게시글을 나누고 입양 추천·신청까지 할 수 있는 커뮤니티 서비스입니다.</p>
+
+        <figure class="card__figure">
+          <a href="images/nekory-architecture.png" target="_blank" rel="noopener"><img src="images/nekory-architecture.png" alt="네코리 시스템 구성도" loading="lazy" width="2000" height="1133"></a>
+        </figure>
+
+        <div class="card__block">
+          <h4>맡은 역할</h4>
+          <p>팀장으로 일정·리뷰·발표를 맡고 global(JWT 보안·예외 처리 보완)·auth·member를 담당했습니다.</p>
+        </div>
+
+        <div class="card__block">
+          <h4>핵심 성과</h4>
+          <ul class="result">
+            <li>인증·회원 API <b>8개</b>, 단위 테스트 <b>30개</b>(카카오 로그인 7개 포함)</li>
+            <li>이미 쓴 Refresh Token이 다시 들어오면 감지해 <b>401로 차단</b></li>
+            <li>팀 PR 54건 중 <b>52건 머지</b>(그중 팀원 PR 38건 리뷰)</li>
+            <li>데브코스 2차 프로젝트 <b>우수팀(공동)</b></li>
+          </ul>
+        </div>
+
+        <details class="more">
+          <summary>트러블 슈팅 · 정렬 값 오류가 500으로 나가던 문제</summary>
+          <dl class="trouble">
+            <dt>문제</dt>
+            <dd>없는 필드로 정렬(sort=abc)하면 400 대신 500이 나간다는 팀원 제보</dd>
+            <dt>원인</dt>
+            <dd>서버 로그에서 PropertyReferenceException 확인, Swagger 기본값 sort=["string"]도 InvalidDataAccessApiUsageException으로 같은 500</dd>
+            <dt>해결</dt>
+            <dd>두 예외를 400으로 응답하게 처리하던 중 import가 컴파일되지 않아 확인해 보니 Spring Data 4에서 패키지가 data.mapping → data.core로 이동</dd>
+            <dt>결과</dt>
+            <dd>재요청으로 400 응답 확인 후 PR #29에 반영</dd>
+          </dl>
+        </details>
+
+        <details class="more">
+          <summary>회고</summary>
+          <ul class="plain">
+            <li>제 코드를 가장 먼저 쓰는 사람은 팀원이었습니다. JWT_SECRET 설정을 공지하고 로그인 토큰을 저장해 주는 auth.http를 공유하면서 팀원이 막히지 않게 하는 것도 제 일이라는 걸 배웠습니다.</li>
+            <li>Refresh Token을 회원당 1개로 덮어쓰는 구조라 재사용이 감지돼도 탈취인지 다른 기기 로그인인지 구분하지 못했습니다. 다음에는 토큰 계열(family) ID를 두어 구분하겠습니다.</li>
+          </ul>
+        </details>
+
+        <ul class="tags">
+          <li>Java 21</li><li>Spring Boot 4.1</li><li>Spring Security</li><li>JWT</li>
+          <li>카카오 OAuth 로그인</li><li>Spring Data JPA</li><li>MySQL</li><li>JUnit 5</li><li>Swagger</li>
+        </ul>
+        <p class="card__note">프론트: React + Vite, 팀원 담당</p>
+
+        <div class="card__links">
+          <a href="https://github.com/prgrms-be-devcourse/NBE13-15-2-team02" class="btn btn--ghost btn--sm" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>
+        </div>
+      </article>
+
+      <!-- 카페 메뉴 관리 서비스 -->
+      <article class="card reveal">
+        <header class="card__head">
+          <div class="badges">
+            <span class="badge badge--accent">팀 프로젝트 · 4인</span>
+            <span class="badge">배송·통계 API</span>
+          </div>
+          <h3>카페 메뉴 관리 서비스 <span>| 원두 주문·배송·통계</span></h3>
+          <p class="card__meta">1차 팀 프로젝트 · 2026.11.02 ~ 11.09</p>
+        </header>
+        <p class="card__desc">원두 메뉴를 관리하고 주문을 받아 배송 묶음과 일별 통계까지 보여 주는 서비스입니다.</p>
+
+        <div class="card__block">
+          <h4>맡은 역할</h4>
+          <p>배송·통계 API 4개를 맡고 팀 회의 기록(서기)을 담당했습니다.</p>
+        </div>
+
+        <div class="card__block">
+          <h4>핵심 성과</h4>
+          <ul class="result">
+            <li>당일·익일 배송 규칙과 취소 포함 여부가 다른 집계 규칙을 반영해 API <b>4개</b> 구현</li>
+            <li>집계 기준을 코드로 분리: 건수는 취소 포함, 수량·금액은 정상 주문만</li>
+          </ul>
+        </div>
+
+        <details class="more">
+          <summary>회고</summary>
+          <ul class="plain">
+            <li>집계를 JdbcTemplate 직접 SQL로 먼저 만든 뒤 JPA 조회와 서비스 집계 방식으로 바꿨습니다. 지금 규모에서는 규칙이 잘 보이는 쪽을 골랐고 데이터가 많아지면 DB에서 바로 집계하는 쿼리로 바꿀 수 있습니다.</li>
+          </ul>
+        </details>
+
+        <ul class="tags">
+          <li>Java 21</li><li>Spring Boot 4.1</li><li>Gradle</li><li>JdbcTemplate</li>
+          <li>Spring Data JPA</li><li>MySQL</li>
+        </ul>
+
+        <div class="card__links">
+          <a href="https://github.com/prgrms-be-devcourse/NBE13-15-1-team08" class="btn btn--ghost btn--sm" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>
+        </div>
+      </article>
+
+      <!-- engcard -->
+      <article class="card reveal">
+        <header class="card__head">
+          <div class="badges">
+            <span class="badge badge--accent">개인 프로젝트</span>
+            <span class="badge">1인 개발</span>
+            <span class="badge badge--live">진행 중</span>
+          </div>
+          <h3>engcard <span>| 영어 표현 카드</span></h3>
+          <p class="card__meta">개인 프로젝트 · 2026.11 ~ 진행 중</p>
+        </header>
+        <p class="card__desc">외운 영어 표현을 다시 꺼내 보게 만드는 학습 카드 서비스입니다.</p>
+
+        <div class="card__block">
+          <h4>맡은 역할</h4>
+          <p>기획부터 API 구현까지 혼자 맡았습니다.</p>
+        </div>
+
+        <div class="card__block">
+          <h4>핵심 성과</h4>
+          <ul class="result">
+            <li><b>M2 완료</b>(카드 CRUD·페이징·카테고리 필터), 복습 기능(M3) 진행 중</li>
+            <li>DEVELOPMENT_LOG와 TROUBLESHOOTING.md로 개발 과정을 기록</li>
+          </ul>
+        </div>
+
+        <details class="more">
+          <summary>트러블 슈팅 · 페이징 응답 경고</summary>
+          <dl class="trouble">
+            <dt>문제</dt>
+            <dd>카드 목록에 페이징을 붙이자 Page 객체를 그대로 JSON으로 내보내면 응답 구조가 보장되지 않는다는 경고가 뜸</dd>
+            <dt>해결</dt>
+            <dd>Spring Data의 페이지 직렬화 방식을 VIA_DTO로 설정</dd>
+            <dt>결과</dt>
+            <dd>고정된 구조로 응답하고 TROUBLESHOOTING.md에 기록(12/9)</dd>
+          </dl>
+        </details>
+
+        <details class="more">
+          <summary>회고</summary>
+          <ul class="plain">
+            <li>Claude에게는 개념과 방향만 묻고 코드는 직접 쓴 뒤 리뷰를 받았습니다. 시간이 더 걸려도 제가 설명할 수 있는 코드만 남기려고 했습니다.</li>
+            <li>서비스의 핵심인 복습 기능은 아직 만들지 못했습니다. 다음 단계에서 간격 반복 복습을 붙일 계획입니다.</li>
+          </ul>
+        </details>
+
+        <ul class="tags">
+          <li>Java 21</li><li>Spring Boot 4.2</li><li>Spring Data JPA</li><li>Validation</li>
+          <li>MySQL 8.4</li><li>Docker Compose</li>
+        </ul>
+
+        <div class="card__links">
+          <a href="https://github.com/DrugJangSu/engcard" class="btn btn--ghost btn--sm" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. 연락처 -->
+    <section id="contact" class="section reveal">
+      <h2 class="section-title"><span>03</span>Contact</h2>
+      <ul class="contact__list">
+        <li>
+          <span>GitHub</span>
+          <a href="https://github.com/DrugJangSu" target="_blank" rel="noopener noreferrer">github.com/DrugJangSu</a>
+        </li>
+        <li>
+          <span>Email</span>
+          <a href="mailto:ljonghyun6088@gmail.com">ljonghyun6088@gmail.com</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#about">↑ 맨 위로</a>
+    <p>© 2026 이종현</p>
+  </footer>
+
+</body>
+</html>
