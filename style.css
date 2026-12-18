@@ -384,6 +384,10 @@ ul { list-style: none; }
   border: 1px solid var(--border);
   border-radius: 999px;
 }
+.tags li.is-core { color: var(--accent-text); background: var(--accent-soft); border-color: transparent; }
+/* 기술 스택 섹션 태그 hover (프로젝트 카드 태그 제외) */
+.skill .tags li { transition: border-color 0.2s ease, color 0.2s ease; }
+.skill .tags li:hover { color: var(--accent-text); border-color: rgb(var(--mint) / 0.5); }
 .card__note { margin-top: 10px; font-size: 0.84rem; color: var(--muted); }
 
 /* ---------- 연락처 ---------- */
