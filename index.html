@@ -283,11 +283,11 @@
 
         <dl class="card__peek">
           <div><dt>역할</dt><dd>기획·설계·API 구현</dd></div>
-          <div><dt>성과</dt><dd>M2 완료(카드 CRUD·페이징·필터) · 복습 기능 진행 중</dd></div>
+          <div><dt>성과</dt><dd>M3까지 완료(카드 CRUD·페이징·카테고리 필터) · 목록 조회 N+1 해결</dd></div>
         </dl>
 
         <ul class="tags">
-          <li>Java 21</li><li>Spring Boot 4.2</li><li>Spring Data JPA</li><li>Validation</li>
+          <li>Java 21</li><li>Spring Boot 4.2</li><li>Spring Data JPA</li>
           <li>MySQL 8.4</li><li>Docker Compose</li>
         </ul>
 
@@ -306,7 +306,8 @@
           <div class="card__block">
             <h4>핵심 성과</h4>
             <ul class="result">
-              <li><b>M2 완료</b>(카드 CRUD·페이징·카테고리 필터), 복습 기능(M3) 진행 중</li>
+              <li><b>M3까지 완료</b> (카테고리·카드 CRUD, 목록 페이징·카테고리 필터), 다음은 입력 검증·예외 처리(M4)</li>
+              <li>목록 조회 N+1을 <b>@EntityGraph</b>로 해결해 전체 목록 요청의 쿼리를 <b>3개에서 1개</b>로 줄임</li>
               <li>DEVELOPMENT_LOG와 TROUBLESHOOTING.md로 개발 과정을 기록</li>
             </ul>
           </div>
@@ -324,10 +325,24 @@
           </details>
 
           <details class="more">
+            <summary>트러블 슈팅 · 목록 조회 N+1 쿼리</summary>
+            <dl class="trouble">
+              <dt>문제</dt>
+              <dd>목록 응답은 정상인데 SQL 로그에 카테고리 조회 쿼리가 따로 나감. 카테고리를 2개로 늘리자 요청 한 번에 카테고리 쿼리가 2번 나감</dd>
+              <dt>원인</dt>
+              <dd>Card의 category(@ManyToOne, 기본 즉시 로딩)를 채우느라 결과에 있는 카테고리 종류 수만큼 쿼리가 추가됨</dd>
+              <dt>해결</dt>
+              <dd>fetch join과 비교한 뒤 기존 메서드를 그대로 쓸 수 있는 @EntityGraph(attributePaths = "category")를 목록 조회 메서드 2개에 적용</dd>
+              <dt>결과</dt>
+              <dd>GET /api/cards 쿼리 3개 → 1개, 카테고리 종류가 늘어도 쿼리 수는 그대로. <a href="https://github.com/DrugJangSu/engcard/blob/main/TROUBLESHOOTING.md" target="_blank" rel="noopener noreferrer">TROUBLESHOOTING.md</a>에 기록(12/18)</dd>
+            </dl>
+          </details>
+
+          <details class="more">
             <summary>회고</summary>
             <ul class="plain">
               <li>Claude에게는 개념과 방향만 묻고 코드는 직접 쓴 뒤 리뷰를 받았습니다. 시간이 더 걸려도 제가 설명할 수 있는 코드만 남기려고 했습니다.</li>
-              <li>서비스의 핵심인 복습 기능은 아직 만들지 못했습니다. 다음 단계에서 간격 반복 복습을 붙일 계획입니다.</li>
+              <li>서비스의 핵심인 복습 기능(M8)은 아직 만들지 못했습니다. 다음 단계는 입력 검증·예외 처리(M4)입니다.</li>
             </ul>
           </details>
 
