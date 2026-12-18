@@ -460,13 +460,13 @@ ul { list-style: none; }
 .card__peek { margin-top: 18px; display: grid; gap: 8px; }
 .card__peek > div {
   display: grid;
-  grid-template-columns: 44px 1fr;
+  grid-template-columns: 64px 1fr;
   gap: 12px;
   padding: 10px 14px;
   background: var(--surface-2);
   border-radius: 10px;
 }
-.card__peek dt { color: var(--accent-text); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; }
+.card__peek dt { color: var(--accent-text); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; white-space: nowrap; }
 .card__peek dd { overflow-wrap: anywhere; }
 .card .tags { margin-top: 18px; }
 
