@@ -352,6 +352,8 @@ ul { list-style: none; }
 }
 .trouble dt { color: var(--accent-text); font-weight: 700; font-size: 0.9rem; }
 .trouble dd { overflow-wrap: anywhere; }
+.trouble dd a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; white-space: nowrap; }
+.trouble dd a:hover { text-decoration-thickness: 2px; }
 
 /* 기술 선택 이유 표 */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
@@ -509,7 +511,7 @@ ul { list-style: none; }
 @media (prefers-reduced-motion: reduce) { .card__collapse { transition: none; } }
 
 .js .card__toggle { display: inline-flex; }
-.card__collapse-inner > :first-child { margin-top: 0; }
+.card__collapse-inner > :first-child { margin-top: 24px; }
 
 /* ---------- 항공 모티프 (HUD) ---------- */
 .section-title span, .about__label, .timeline__date, .choice th { font-family: var(--mono); }

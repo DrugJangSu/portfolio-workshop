@@ -108,7 +108,7 @@
         <dl class="card__peek">
           <div><dt>주요 기능</dt><dd>회원·인증(JWT·카카오 로그인), 고양이·태그, 게시글·댓글, 입양 신청·태그 기반 추천</dd></div>
           <div><dt>역할</dt><dd>팀장(일정·리뷰·발표) · global(JWT 보안·예외 처리 보완)·auth·member 담당</dd></div>
-          <div><dt>성과</dt><dd>인증·회원 API 8개 · 단위 테스트 30개 · 팀 PR 54건 중 52건 머지</dd></div>
+          <div><dt>성과</dt><dd>Refresh Token 재사용 차단 · 필터 401·403 공통 에러 형식 · 단위 테스트 30개</dd></div>
         </dl>
 
         <ul class="tags">
@@ -169,7 +169,7 @@
               <dt>해결</dt>
               <dd>두 예외를 400으로 응답하게 처리하던 중 import가 컴파일되지 않아 확인해 보니 Spring Data 4에서 패키지가 data.mapping → data.core로 이동</dd>
               <dt>결과</dt>
-              <dd>재요청으로 400 응답 확인 후 PR #29에 반영</dd>
+              <dd>재요청으로 400 응답 확인 후 <a href="https://github.com/prgrms-be-devcourse/NBE13-15-2-team02/pull/29" target="_blank" rel="noopener noreferrer">PR #29</a>에 반영</dd>
             </dl>
           </details>
 
