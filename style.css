@@ -459,7 +459,7 @@ ul { list-style: none; }
 .stats strong { font-variant-numeric: tabular-nums; }
 
 /* 소개: 격자 + 레이더 스윕 */
-.about { position: relative; overflow: hidden; --sweep: 20s; --rd: 900px; }
+.about { position: relative; overflow: hidden; --sweep: 12s; --rd: 900px; }
 .about::before, .about::after { content: ""; position: absolute; pointer-events: none; z-index: 0; }
 .about::before {
   inset: 0;
@@ -573,4 +573,72 @@ ul { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .radar { display: none; }
   .radar-sig b { animation: none; }
+}
+
+/* ---------- 기술 스택~연락처 HUD ---------- */
+/* 옅은 격자 (소개 격자의 연장, 정지) */
+main {
+  background-image:
+    linear-gradient(rgba(78, 224, 176, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78, 224, 176, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.about { background-color: var(--bg); } /* 소개는 main 격자를 가려 기존 모습 유지 */
+
+/* 섹션 제목 스캔 라인 */
+.section-title { position: relative; padding-bottom: 12px; }
+.section-title::after {
+  content: "";
+  position: absolute; left: 0; bottom: 0;
+  width: 40px; height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(78, 224, 176, 0.6);
+  pointer-events: none;
+}
+.js .section-title:not(.is-scanned)::after { width: 0; }
+.js .section-title.is-scanned::after { animation: title-scan .8s ease-out 1 both; }
+@keyframes title-scan {
+  0%   { width: 0; }
+  70%  { width: 100%; }
+  100% { width: 40px; }
+}
+
+/* 오른쪽 고도계 */
+.alt { display: none; }
+@media (min-width: 1100px) {
+  .alt {
+    display: block;
+    position: fixed; right: 24px; top: 50%;
+    width: 8px; height: 40vh; margin-top: -20vh;
+    z-index: 5; pointer-events: none; user-select: none;
+    font-family: var(--mono); color: var(--accent);
+    opacity: 0; transition: opacity .6s ease;
+  }
+  .alt.is-on { opacity: 1; }
+  .alt__bar {
+    position: absolute; inset: 0;
+    border-right: 1px solid rgba(78, 224, 176, 0.45);
+    background: linear-gradient(rgba(78, 224, 176, 0.5) 1px, transparent 1px) right 0 top 0 / 6px 10% repeat-y;
+  }
+  .alt__bar::after {
+    content: ""; position: absolute; right: 0; bottom: 0;
+    width: 6px; height: 1px; background: rgba(78, 224, 176, 0.5);
+  }
+  .alt__mark {
+    position: absolute; right: 10px; top: calc(var(--p, 0) * 100%);
+    transform: translateY(-50%);
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11px; line-height: 1; white-space: nowrap;
+  }
+  .alt__label {
+    display: flex; flex-direction: column; align-items: flex-end;
+    gap: 2px; font-size: 9px; line-height: 1.2; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .alt__label b { color: var(--accent); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .section-title::after,
+  .js .section-title.is-scanned::after { width: 40px; animation: none; }
+  .alt { transition: none; }
 }

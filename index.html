@@ -384,6 +384,11 @@
     <p>© 2026 이종현</p>
   </footer>
 
+  <div class="alt" aria-hidden="true">
+    <div class="alt__bar"></div>
+    <div class="alt__mark"><span class="alt__label"><b></b><i></i></span>▸</div>
+  </div>
+
   <script>
 // 스크롤 시 요소 페이드인
 const reveals = document.querySelectorAll('.reveal');
@@ -462,6 +467,43 @@ document.querySelectorAll('.card__toggle').forEach((btn) => {
     btn.querySelector('.card__toggle-label').textContent = open ? '접기' : '자세히 보기';
   });
 });
+// 스캔 라인: 섹션 제목이 보이면 한 번만 실행
+const titles = document.querySelectorAll('.section-title');
+if ('IntersectionObserver' in window) {
+  const to = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-scanned'); to.unobserve(e.target); }
+    });
+  }, { threshold: 1 });
+  titles.forEach((t) => to.observe(t));
+} else {
+  titles.forEach((t) => t.classList.add('is-scanned'));
+}
+
+// 오른쪽 고도계: 스크롤 진행률 + 현재 섹션 라벨(메뉴 is-active 재사용)
+const alt = document.querySelector('.alt');
+const altNum = alt.querySelector('b');
+const altName = alt.querySelector('i');
+const skillsEl = document.getElementById('skills');
+const syncAltLabel = () => {
+  const i = [...links].findIndex((a) => a.classList.contains('is-active'));
+  const h = i > 0 && sections[i] && sections[i].querySelector('.section-title');
+  if (!h) return;
+  altNum.textContent = h.querySelector('span').textContent;
+  altName.textContent = h.textContent.replace(h.querySelector('span').textContent, '').trim();
+};
+const updateAlt = () => {
+  const start = skillsEl.offsetTop - window.innerHeight * 0.5;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = Math.min(Math.max((window.scrollY - start) / Math.max(max - start, 1), 0), 1);
+  alt.style.setProperty('--p', p.toFixed(4));
+  alt.classList.toggle('is-on', window.scrollY > start + window.innerHeight * 0.3);
+};
+new MutationObserver(syncAltLabel).observe(document.querySelector('.nav nav'), { attributes: true, subtree: true, attributeFilter: ['class'] });
+window.addEventListener('scroll', updateAlt, { passive: true });
+window.addEventListener('resize', updateAlt);
+syncAltLabel();
+updateAlt();
   </script>
 </body>
 </html>
