@@ -504,6 +504,72 @@ window.addEventListener('scroll', updateAlt, { passive: true });
 window.addEventListener('resize', updateAlt);
 syncAltLabel();
 updateAlt();
+// 레이더 블립: 스윕이 한 바퀴 돌 때마다 3~6개를 새로 뽑는다 (스크립트 꺼짐 → CSS 고정 블립)
+(() => {
+  const radar = document.querySelector('.radar');
+  if (!radar || reduceMotion) return;
+  const sweep = document.getAnimations().find((a) => a.animationName === 'sweep');
+  if (!sweep) return;
+  const S = sweep.effect.getComputedTiming().duration; // ms, --sweep 값 그대로
+  const rand = (a, b) => a + Math.random() * (b - a);
+  // 각도·방향: 고정 블립과 같다. 12시 기준 시계 방향, 스윕 끝이 θ를 지나는 때 = S * θ/360
+  // 위치: left = 50 + r·sinθ·50 %, top = 50 − r·cosθ·50 % (r은 반지름 대비 0~1)
+  let target = null; // 추적 표적: 직교 좌표(반지름 단위)와 진행 방향
+  const newTarget = () => {
+    const a = rand(0, Math.PI * 2), h = rand(0, Math.PI * 2), r = rand(0.25, 0.5);
+    target = { x: r * Math.sin(a), y: -r * Math.cos(a), dx: Math.sin(h) * 0.07, dy: -Math.cos(h) * 0.07 };
+  };
+  const place = (r, deg, size, peak, isTarget, phase) => {
+    const t = deg * Math.PI / 180;
+    const el = document.createElement('span');
+    el.className = 'rb' + (isTarget ? ' rb--t' : '');
+    el.style.left = (50 + r * Math.sin(t) * 50) + '%';
+    el.style.top = (50 - r * Math.cos(t) * 50) + '%';
+    el.style.width = el.style.height = size + 'px';
+    radar.appendChild(el);
+    const glow = '0 0 ' + (size + 4) + 'px ' + Math.round(size / 3) + 'px rgba(78,224,176,0.3)';
+    const anim = el.animate(
+      [{ opacity: peak, boxShadow: glow, offset: 0 }, { opacity: 0, boxShadow: '0 0 0 0 rgba(78,224,176,0)', offset: 1 }],
+      { delay: Math.max(S * deg / 360 - phase, 0), duration: rand(2000, 3000), easing: 'ease-out', fill: 'forwards' }
+    );
+    anim.onfinish = () => el.remove();
+  };
+  const spawn = (phase) => {
+    const from = phase / S * 360;
+    if (from > 355) return;
+    const n = 3 + Math.floor(Math.random() * 4);
+    for (let i = 0; i < n; i++) {
+      const isTarget = i === 0;
+      let r, deg;
+      if (isTarget) {
+        if (!target) newTarget();
+        else { target.x += target.dx; target.y += target.dy; }
+        r = Math.hypot(target.x, target.y);
+        if (r > 1) { newTarget(); r = Math.hypot(target.x, target.y); }
+        deg = (Math.atan2(target.x, -target.y) * 180 / Math.PI + 360) % 360;
+        if (deg < from) deg = from; // 이미 지나간 각도면 다음 바퀴로 넘기지 않고 바로 표시
+      } else {
+        r = rand(0.2, 0.9);
+        deg = rand(from, 360);
+      }
+      place(r, deg, isTarget ? 6 : Math.round(rand(3, 6)), isTarget ? 1 : rand(0.45, 0.95), isTarget, phase);
+    }
+  };
+  let raf = 0, last = Infinity;
+  const tick = () => {
+    const phase = sweep.currentTime % S;
+    if (phase < last) spawn(phase); // 새 바퀴 시작
+    last = phase;
+    raf = requestAnimationFrame(tick);
+  };
+  const start = () => { last = Infinity; raf = requestAnimationFrame(tick); };
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    radar.querySelectorAll('.rb').forEach((el) => el.remove());
+  };
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+  if (!document.hidden) start();
+})();
   </script>
 </body>
 </html>

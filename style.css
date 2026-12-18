@@ -542,6 +542,13 @@ ul { list-style: none; }
 .radar i:nth-child(3) { left: 71.2%; top: 61.3%; animation-delay: calc(var(--sweep) * 118/360); }
 .radar i:nth-child(4) { left: 58.8%; top: 82.8%; animation-delay: calc(var(--sweep) * 165/360); }
 .radar i:nth-child(5) { left: 25.8%; top: 36.0%; animation-delay: calc(var(--sweep) * 300/360); }
+/* JS가 켜져 있으면 고정 블립 대신 스크립트가 매 바퀴 새로 뽑는다 */
+.js .radar i { display: none; }
+.radar .rb {
+  position: absolute; border-radius: 50%; background: var(--accent); opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.radar .rb--t { outline: 1px solid rgba(78, 224, 176, 0.7); outline-offset: 3px; }
 @keyframes blip {
   0% { opacity: 1; box-shadow: 0 0 8px 2px rgba(78, 224, 176, 0.25); }
   12% { opacity: 0; box-shadow: 0 0 0 0 rgba(78, 224, 176, 0); }
