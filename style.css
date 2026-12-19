@@ -795,3 +795,33 @@ main {
     letter-spacing: 0.08em; white-space: nowrap; color: rgb(139 148 165); opacity: 0.85;
   }
 }
+
+/* 한국어/영어 전환 */
+.nav nav { margin-left: auto; }
+.nav nav a, .nav__logo { white-space: nowrap; }
+.nav__logo { flex-shrink: 0; }
+.lang {
+  flex-shrink: 0; margin-left: clamp(10px, 2vw, 20px); padding: 8px 4px;
+  border: 0; background: none; cursor: pointer; white-space: nowrap;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted);
+}
+.lang__sep { margin: 0 5px; opacity: 0.5; }
+.lang__o { transition: color .2s; }
+.lang__o.is-on { color: var(--accent-text); }
+.lang:hover .lang__o:not(.is-on) { color: var(--text); }
+.lang:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 480px) {
+  .nav { padding: 0 14px; }
+  .nav nav { gap: 10px; }
+  .nav nav a { font-size: 0.82rem; }
+  .nav__logo span { display: none; }
+}
+@media (max-width: 360px) {
+  .nav__logo { display: none; }
+}
+
+/* 영어판: 라벨이 길어서 이름 칸을 넓힘 */
+html[lang="en"] .card__peek > div { grid-template-columns: 76px 1fr; }
+@media (min-width: 601px) {
+  html[lang="en"] .trouble { grid-template-columns: 64px 1fr; }
+}
