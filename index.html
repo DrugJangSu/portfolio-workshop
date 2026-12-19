@@ -410,6 +410,8 @@
     <div class="alt__mark"><span class="alt__label"><b></b><i></i></span>▸</div>
   </div>
 
+  <div class="mode-tag" aria-hidden="true"></div>
+
   <script>
 // 스크롤 시 요소 페이드인
 const reveals = document.querySelectorAll('.reveal');
@@ -645,8 +647,8 @@ updateAlt();
   let timer = null;
   const render = () => {
     const d = new Date();
-    el.textContent = p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) +
-      (reduceMotion ? '' : ':' + p2(d.getUTCSeconds())) + 'Z';
+    el.textContent = 'UTC ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) +
+      (reduceMotion ? '' : ':' + p2(d.getUTCSeconds()));
   };
   const tick = () => {
     render();
@@ -658,6 +660,17 @@ updateAlt();
     if (document.hidden) clearTimeout(timer); else start();
   });
   if (!document.hidden) start(); else render();
+})();
+
+// 화면 모드 표시 (OS 설정을 따라간다)
+(() => {
+  const el = document.querySelector('.mode-tag');
+  if (!el) return;
+  const mq = matchMedia('(prefers-color-scheme: light)');
+  const render = () => { el.textContent = 'DISP · ' + (mq.matches ? 'DAY' : 'NIGHT'); };
+  render();
+  if (mq.addEventListener) mq.addEventListener('change', render);
+  else if (mq.addListener) mq.addListener(render);
 })();
   </script>
 </body>

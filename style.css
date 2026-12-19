@@ -784,3 +784,14 @@ main {
 }
 .js .radar-zulu { display: block; }
 @media (max-width: 720px) { .js .radar-zulu { display: none; } }
+
+/* 화면 모드 표시 (왼쪽 아래, 표시 전용) */
+.mode-tag { display: none; }
+@media (min-width: 1100px) {
+  .js .mode-tag {
+    display: block; position: fixed; left: 20px; bottom: 20px; z-index: 5;
+    pointer-events: none; user-select: none; border: 0; background: none;
+    height: 14px; line-height: 14px; font-family: var(--mono); font-size: 0.68rem;
+    letter-spacing: 0.08em; white-space: nowrap; color: rgb(139 148 165); opacity: 0.85;
+  }
+}
