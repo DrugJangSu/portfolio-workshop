@@ -58,9 +58,35 @@
       </div>
     </section>
 
+    <!-- 일하는 방식 -->
+    <section id="approach" class="section reveal">
+      <h2 class="section-title"><span>01</span>How I Work</h2>
+      <p class="way__lead" data-i18n="way.lead">코드는 AI가 빠르게 써 줘도 무엇을 만들지 정하고 맞게 만들었는지 확인하는 일은 제가 합니다.</p>
+      <div class="ways">
+        <article class="way">
+          <p class="way__label" data-i18n="way.1k" data-d>설계</p>
+          <h3 data-i18n="way.1t" data-d>규칙부터 정합니다</h3>
+          <p class="way__desc" data-i18n="way.1d">코드를 쓰기 전에 업무 규칙과 응답 형식을 먼저 정하고 그 이유를 기록합니다.</p>
+          <ul class="way__ev" data-i18n="way.1e"><li>카페 메뉴 관리: 집계 기준 분리(건수는 취소 포함, 수량·금액은 정상 주문만)</li><li>네코리: 필터 단계 401·403 공통 에러 형식</li><li>engcard: 개발 로그에 설계 결정과 이유 기록</li></ul>
+        </article>
+        <article class="way">
+          <p class="way__label" data-i18n="way.2k" data-d>검증</p>
+          <h3 data-i18n="way.2t" data-d>결과는 직접 확인합니다</h3>
+          <p class="way__desc" data-i18n="way.2d">AI가 짠 코드든 제가 짠 코드든 실행·로그·테스트로 확인한 뒤에 넘깁니다.</p>
+          <ul class="way__ev" data-i18n="way.2e"><li>네코리: AI 리뷰로 찾은 인증 등록 누락을 실제 요청으로 확인(401·200)</li><li>engcard: 테스트를 먼저 써서 입력 길이 검증 누락 발견</li><li>engcard: N+1을 쿼리 수로 확인하고 해결(3개 → 1개)</li></ul>
+        </article>
+        <article class="way">
+          <p class="way__label" data-i18n="way.3k" data-d>조율</p>
+          <h3 data-i18n="way.3t" data-d>요구를 일정과 기준으로 옮깁니다</h3>
+          <p class="way__desc" data-i18n="way.3d">공군 재정장교로 6년간 계약 요청을 검토하고 이행을 확인한 뒤 대금을 지급했습니다. 팀 프로젝트에서는 팀장으로 일정과 리뷰를 맡았습니다.</p>
+          <ul class="way__ev" data-i18n="way.3e"><li>공군: 계약·예산·지출 담당, 재무관 직무대행</li><li>네코리: 팀장으로 기능 동결 일정 운영</li><li>네코리: 팀 PR 54건 중 52건 머지(그중 팀원 PR 38건 리뷰)</li></ul>
+        </article>
+      </div>
+    </section>
+
     <!-- 2. 기술 스택 -->
     <section id="skills" class="section reveal">
-      <h2 class="section-title"><span>01</span>Tech Stack</h2>
+      <h2 class="section-title"><span>02</span>Tech Stack</h2>
       <div class="skills">
         <div class="skill">
           <h3>Language</h3>
@@ -91,7 +117,7 @@
 
     <!-- 3. 프로젝트 -->
     <section id="projects" class="section">
-      <h2 class="section-title reveal"><span>02</span>Projects</h2>
+      <h2 class="section-title reveal"><span>03</span>Projects</h2>
 
       <!-- 네코리 -->
       <article class="card reveal" data-collapsed="true">
@@ -375,7 +401,7 @@
 
     <!-- 연혁 -->
     <section id="history" class="section reveal">
-      <h2 class="section-title"><span>03</span>History</h2>
+      <h2 class="section-title"><span>04</span>History</h2>
       <ol class="timeline">
         <li class="is-pending">
           <p class="timeline__date" data-i18n="h.d1">2026.09 ~ 2027.02 (수료 예정)</p>
@@ -404,7 +430,7 @@
 
     <!-- 4. 연락처 -->
     <section id="contact" class="section reveal">
-      <h2 class="section-title"><span>04</span>Contact</h2>
+      <h2 class="section-title"><span>05</span>Contact</h2>
       <ul class="contact__list">
         <li>
           <span>GitHub</span>
@@ -421,6 +447,7 @@
   <footer class="footer">
     <a href="#about" data-i18n="foot.top" data-d>↑ 맨 위로</a>
     <p data-i18n="foot.copy">© 2026 이종현</p>
+    <p data-i18n="foot.made">이 사이트는 Claude Code로 만들었고 프로젝트 내용은 저장소 기록과 대조해 직접 확인했습니다.</p>
   </footer>
 
   <div class="alt" aria-hidden="true">
@@ -523,27 +550,31 @@ if ('IntersectionObserver' in window) {
   titles.forEach((t) => t.classList.add('is-scanned'));
 }
 
-// 오른쪽 고도계: 스크롤 진행률 + 현재 섹션 라벨(메뉴 is-active 재사용)
+// 오른쪽 고도계: 스크롤 진행률 + 현재 섹션 라벨(번호 제목이 있는 섹션 전부, 메뉴에 없는 섹션 포함)
 const alt = document.querySelector('.alt');
 const altNum = alt.querySelector('b');
 const altName = alt.querySelector('i');
-const skillsEl = document.getElementById('skills');
+const altSections = [...document.querySelectorAll('section')].filter((s) => s.querySelector('.section-title'));
+const startEl = altSections[0];
 const syncAltLabel = () => {
-  const i = [...links].findIndex((a) => a.classList.contains('is-active'));
-  const h = i > 0 && sections[i] && sections[i].querySelector('.section-title');
-  if (!h) return;
-  altNum.textContent = h.querySelector('span').textContent;
-  altName.textContent = h.textContent.replace(h.querySelector('span').textContent, '').trim();
+  const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  let cur = altSections[0];
+  if (bottom) cur = altSections[altSections.length - 1];
+  else altSections.forEach((s) => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.45) cur = s; });
+  const h = cur.querySelector('.section-title');
+  const num = h.querySelector('span').textContent;
+  altNum.textContent = num;
+  altName.textContent = h.textContent.replace(num, '').trim();
 };
 const updateAlt = () => {
-  const start = skillsEl.offsetTop - window.innerHeight * 0.5;
+  const start = startEl.offsetTop - window.innerHeight * 0.5;
   const max = document.documentElement.scrollHeight - window.innerHeight;
   const p = Math.min(Math.max((window.scrollY - start) / Math.max(max - start, 1), 0), 1);
   alt.style.setProperty('--p', p.toFixed(4));
-  alt.classList.toggle('is-on', window.scrollY > start + window.innerHeight * 0.3);
+  alt.classList.toggle('is-on', window.scrollY > start + window.innerHeight * 0.1);
 };
 new MutationObserver(syncAltLabel).observe(document.querySelector('.nav nav'), { attributes: true, subtree: true, attributeFilter: ['class'] });
-window.addEventListener('scroll', updateAlt, { passive: true });
+window.addEventListener('scroll', () => { updateAlt(); syncAltLabel(); }, { passive: true });
 window.addEventListener('resize', updateAlt);
 syncAltLabel();
 updateAlt();
@@ -782,6 +813,20 @@ ko: {
   "h.p5": "수상: 개인표창 2회 · 개인상장 1회",
   "h.t4": "한국항공대학교 경영학부 졸업",
   "h.lang": "어학 TOEIC 950 (2025.10) · OPIc AL (2026.10, 2회 연속)",
+  "way.lead": "코드는 AI가 빠르게 써 줘도 무엇을 만들지 정하고 맞게 만들었는지 확인하는 일은 제가 합니다.",
+  "way.1k": "설계",
+  "way.1t": "규칙부터 정합니다",
+  "way.1d": "코드를 쓰기 전에 업무 규칙과 응답 형식을 먼저 정하고 그 이유를 기록합니다.",
+  "way.1e": "<li>카페 메뉴 관리: 집계 기준 분리(건수는 취소 포함, 수량·금액은 정상 주문만)</li><li>네코리: 필터 단계 401·403 공통 에러 형식</li><li>engcard: 개발 로그에 설계 결정과 이유 기록</li>",
+  "way.2k": "검증",
+  "way.2t": "결과는 직접 확인합니다",
+  "way.2d": "AI가 짠 코드든 제가 짠 코드든 실행·로그·테스트로 확인한 뒤에 넘깁니다.",
+  "way.2e": "<li>네코리: AI 리뷰로 찾은 인증 등록 누락을 실제 요청으로 확인(401·200)</li><li>engcard: 테스트를 먼저 써서 입력 길이 검증 누락 발견</li><li>engcard: N+1을 쿼리 수로 확인하고 해결(3개 → 1개)</li>",
+  "way.3k": "조율",
+  "way.3t": "요구를 일정과 기준으로 옮깁니다",
+  "way.3d": "공군 재정장교로 6년간 계약 요청을 검토하고 이행을 확인한 뒤 대금을 지급했습니다. 팀 프로젝트에서는 팀장으로 일정과 리뷰를 맡았습니다.",
+  "way.3e": "<li>공군: 계약·예산·지출 담당, 재무관 직무대행</li><li>네코리: 팀장으로 기능 동결 일정 운영</li><li>네코리: 팀 PR 54건 중 52건 머지(그중 팀원 PR 38건 리뷰)</li>",
+  "foot.made": "이 사이트는 Claude Code로 만들었고 프로젝트 내용은 저장소 기록과 대조해 직접 확인했습니다.",
   "foot.top": "↑ 맨 위로",
   "foot.copy": "© 2026 이종현",
   "doc.title": "이종현 | 백엔드 개발자 포트폴리오"
@@ -874,6 +919,20 @@ en: {
   "h.p5": "Commendations: 2 individual citations · 1 certificate of merit",
   "h.t4": "BBA, Korea Aerospace University",
   "h.lang": "Language: TOEIC 950 (2025.10) · OPIc AL (2026.10, twice in a row)",
+  "way.lead": "AI can write code quickly, but deciding what to build and checking that it was built right is my job.",
+  "way.1k": "Design",
+  "way.1t": "I set the rules first",
+  "way.1d": "Before writing code, I settle the business rules and response formats and write down why.",
+  "way.1e": "<li>Cafe Menu Management: separated aggregation criteria (order counts include cancellations; quantities and amounts use non-cancelled orders only)</li><li>Nekori: a common error format for 401/403 at the filter level</li><li>engcard: design decisions and their reasons recorded in the development log</li>",
+  "way.2k": "Verify",
+  "way.2t": "I check the results myself",
+  "way.2d": "Whether AI or I wrote the code, I confirm it with runs, logs and tests before handing it over.",
+  "way.2e": "<li>Nekori: confirmed a missing authentication step, found in an AI review, with real requests (401/200)</li><li>engcard: found a missing input-length check by writing the test first</li><li>engcard: measured the N+1 by query count and fixed it (3 → 1)</li>",
+  "way.3k": "Coordinate",
+  "way.3t": "I turn requests into plans and standards",
+  "way.3d": "As an Air Force finance officer for six years, I reviewed contract requests and released payment only after confirming delivery. On team projects, I handled schedules and reviews as team lead.",
+  "way.3e": "<li>Air Force: contracts, budgeting and disbursements; acting head of finance</li><li>Nekori: ran the feature-freeze schedule as team lead</li><li>Nekori: merged 52 of the team's 54 PRs (reviewed 38 teammate PRs)</li>",
+  "foot.made": "Built with Claude Code. I checked the project details against the repository records myself.",
   "foot.top": "↑ Back to top",
   "foot.copy": "© 2026 Jonghyun Lee",
   "doc.title": "Jonghyun Lee | Backend Developer Portfolio"
